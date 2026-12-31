@@ -32,7 +32,7 @@ const EXPERIENCES: ExperienceItem[] = [
     role: 'B.Tech in Information Technology',
     location: 'New Vallabh Vidyanagar, Gujarat, India',
     summary:
-      'Studying database architecture, human-computer models, software patterns, and interface programming structures.',
+      'Studied database architecture, human-computer models, software patterns, and interface programming structures.',
     bullets: [
       'Leveraged coding knowledge directly in styling layouts, grid frameworks, and structural interface maps.',
       'Maintained an active focus on design systems, bridging the gap between designers and developers.',
@@ -88,17 +88,16 @@ export default function ExperienceTimeline() {
           <div
             key={exp.company}
             className={`experience-row ${isActive ? 'active' : ''}`}
-            onClick={() => setActiveIndex(isActive ? null : idx)}
           >
-            <div className="experience-row-header">
+            <button type="button" className="experience-row-header" aria-expanded={isActive} aria-controls={`experience-details-${idx}`} onClick={() => setActiveIndex(isActive ? null : idx)}>
               <span className="exp-year">{exp.year}</span>
               <span className="exp-company">{exp.company}</span>
               <span className="exp-role">{exp.role}</span>
               <span className="exp-toggle-icon" aria-hidden="true">
                 <Plus size={16} strokeWidth={1.5} />
               </span>
-            </div>
-            <div className="experience-row-details">
+            </button>
+            <div id={`experience-details-${idx}`} className="experience-row-details" hidden={!isActive}>
               <p style={{ fontWeight: 500, color: 'var(--text-primary)' }}>{exp.location}</p>
               <p>{exp.summary}</p>
               <ul className="experience-contribution-list">

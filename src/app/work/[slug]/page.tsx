@@ -77,7 +77,7 @@ export default async function ProjectCaseStudyPage({
       </section>
 
       <section className="container reveal" style={{ paddingTop: 'var(--space-12)', paddingBottom: 'var(--space-8)' }}>
-        <div className="case-full-image" style={{ aspectRatio: '16 / 9' }}>
+        <div className="case-full-image" style={{ aspectRatio: '640 / 416' }}>
           <ProjectThumbnail slug={project.slug} />
         </div>
       </section>

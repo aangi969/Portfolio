@@ -12,9 +12,9 @@ export default function ExperiencePage() {
       <div className="container">
         <div className="page-header reveal" style={{ marginBottom: 'var(--space-10)' }}>
           <span className="section-label">02 / Background</span>
-          <h1 className="page-title">Experience and milestones</h1>
+          <h1 className="page-title">The path to design.</h1>
           <p className="page-intro">
-            An overview of internships, academic background, and technical programs. Select any row to read details.
+            Experience, education and technical programs that shape my approach. Open each milestone to see the details.
           </p>
         </div>
 

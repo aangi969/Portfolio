@@ -12,7 +12,7 @@ interface ChatMessage {
 
 const FALLBACK_REPLIES = [
   "Aangi's work pairs UI/UX architecture with frontend engineering. Explore ScholarFlex for multi-role product design or Arunika Studio for brand systems.",
-  'This portfolio pairs an ink-tinted paper ramp with the 8-swatch Pantone TCX palette across project previews and the 3D model.',
+  'This portfolio pairs an ink-tinted paper ramp with the 8-swatch Pantone TCX palette across project previews and the interactive Buddy avatar.',
   'During her UI/UX internship at Tech Elecon Pvt. Ltd., Aangi built Figma component libraries and translated design tokens into React variables.',
   'Aangi is available for Product Design, UI/UX, and Visual Design roles. Reach out at aangishah969@gmail.com.',
 ];
