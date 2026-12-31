@@ -4,7 +4,7 @@ Personal portfolio website for **Aangi Shah** (Product Designer, Anand, Gujarat)
 
 ## Overview
 
-- **Hero & Buddy Avatar:** Custom 2D sprite-based designer mascot (`BuddyAvatar`) with a 16-direction gaze, smooth bounded cursor following, and all nine selectable animation states (including laptop work). Click or tap the character to wave; choose other poses from the Animation menu. Choose Pause / still to stop animation and cursor tracking, or select another animation to resume. Reduced-motion preferences display still poses.
+- **Hero & Buddy Avatar:** Custom high-resolution 2D designer mascot (`BuddyAvatar`), idle by default, with nearby-only 16-direction head/eye tracking. Hover on Buddy for a wave; click or tap for a jump. She stays centered (no running or cursor-driven translation). The Animation menu retains idle, wave, jump, waiting, laptop work, review, and oops poses, plus Pause / still. Reduced-motion preferences display still poses. The transparent 384 × 416 frame artwork is rebuilt from the original high-resolution sources rather than upscaled from the small pet atlas.
 - **Selected Work & Case Studies:** Project index and dedicated case studies for *Scholarflex*, *VezGo app*, *Product system*, *VezGo Admin*, *Exotic website*, *ExoStock redesign*, *Branding*, and *Arunika Studio*.
 - **Interactive Modules:** Intro tabs (`InteractiveIntroTabs`), AI prompt input component lab (`PromptLab`), visual design archive (`VisualArchiveGrid`), interactive contact composer (`ContactComposer`), and keyboard navigation (`KeyboardNav`).
 

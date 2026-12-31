@@ -9,7 +9,7 @@ import SelectedWorkList from '@/components/SelectedWorkList';
 export default function HomePage() {
   return (
     <>
-      {/* HERO WITH INTERACTIVE BUDDY AVATAR */}
+      {/* HERO WITH STATIONARY INTERACTIVE BUDDY AVATAR */}
       <section className="hero-section">
         <div className="container hero-centered-layout">
           <span className="hero-meta-line reveal">
