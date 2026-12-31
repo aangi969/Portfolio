@@ -16,7 +16,7 @@ export const BUDDY_ANIMATIONS = {
 } satisfies Record<string, { row: number; durations: number[]; label: string; representative: number }>;
 
 export type BuddyAnimation = keyof typeof BUDDY_ANIMATIONS;
-export type BuddyMode = 'follow' | BuddyAnimation;
+export type BuddyMode = 'follow' | 'still' | BuddyAnimation;
 export type BuddyFrame = { row: number; column: number };
 
 export function animationDuration(animation: BuddyAnimation): number {

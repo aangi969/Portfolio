@@ -23,6 +23,7 @@ export default function BuddyAvatar() {
   const spriteRef = useRef<HTMLButtonElement>(null);
   const modeRef = useRef<BuddyMode>('follow');
   const waveUntilRef = useRef<number | null>(null);
+  const wakePlaybackRef = useRef<() => void>(() => {});
   const [mode, setMode] = useState<BuddyMode>('follow');
   const [frame, setFrame] = useState<BuddyFrame>(NEUTRAL_FRAME);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -31,12 +32,15 @@ export default function BuddyAvatar() {
     waveUntilRef.current = null;
     modeRef.current = next;
     setMode(next);
+    wakePlaybackRef.current();
   }
 
   function greet() {
+    if (modeRef.current === 'still') return;
     modeRef.current = 'wave';
     waveUntilRef.current = performance.now() + animationDuration('wave');
     setMode('wave');
+    wakePlaybackRef.current();
   }
 
   useEffect(() => {
@@ -63,7 +67,7 @@ export default function BuddyAvatar() {
     }
 
     function track(event: PointerEvent) {
-      if (event.pointerType === 'touch' || motion.matches) return;
+      if (event.pointerType === 'touch' || motion.matches || modeRef.current === 'still') return;
       pointer = { x: event.clientX, y: event.clientY };
     }
 
@@ -90,6 +94,21 @@ export default function BuddyAvatar() {
       }
 
       const activeMode = modeRef.current;
+      // The user-requested still mode stops playback entirely, not just gaze.
+      // Selecting an animation later wakes the loop again.
+      if (activeMode === 'still') {
+        clearPointer();
+        currentX = 0;
+        if (appliedX !== 0) {
+          sprite!.style.transform = 'translateX(0px)';
+          appliedX = 0;
+        }
+        currentAnimation = 'idle';
+        animationStart = now;
+        show(NEUTRAL_FRAME);
+        return;
+      }
+
       let activeAnimation: BuddyAnimation | 'look' = activeMode === 'follow' ? 'idle' : activeMode;
       let nextFrame: BuddyFrame | null = null;
       let targetX = 0;
@@ -172,10 +191,12 @@ export default function BuddyAvatar() {
     window.addEventListener('blur', clearPointer);
     document.addEventListener('visibilitychange', syncPlayback);
     motion.addEventListener('change', syncMotion);
+    wakePlaybackRef.current = syncPlayback;
     syncMotion();
     syncPlayback();
 
     return () => {
+      wakePlaybackRef.current = () => {};
       observer?.disconnect();
       window.cancelAnimationFrame(raf);
       hero?.removeEventListener('pointermove', track);
@@ -186,7 +207,7 @@ export default function BuddyAvatar() {
     };
   }, []);
 
-  const currentLabel = mode === 'follow' ? 'Follow cursor' : BUDDY_ANIMATIONS[mode].label;
+  const currentLabel = mode === 'follow' ? 'Follow cursor' : mode === 'still' ? 'Paused' : BUDDY_ANIMATIONS[mode].label;
 
   return (
     <div className="buddy-avatar" aria-label="Buddy, Aangi's animated designer avatar">
@@ -195,8 +216,9 @@ export default function BuddyAvatar() {
           type="button"
           ref={spriteRef}
           className="buddy-sprite"
-          aria-label="Say hello to Buddy"
-          title="Click or tap to wave"
+          aria-label={mode === 'still' ? 'Buddy is paused' : 'Say hello to Buddy'}
+          title={mode === 'still' ? 'Choose an animation to resume' : 'Click or tap to wave'}
+          disabled={mode === 'still'}
           onClick={greet}
           data-row={frame.row}
           data-column={frame.column}
@@ -209,7 +231,7 @@ export default function BuddyAvatar() {
       <div className="buddy-control-bar">
         <div className="buddy-avatar-caption">
           {mode === 'follow' ? <MousePointer2 size={15} aria-hidden="true" /> : <Sparkles size={15} aria-hidden="true" />}
-          {reducedMotion ? <span>Still poses · tap to greet</span> : mode === 'follow' ? (
+          {mode === 'still' ? <span>Animation paused</span> : reducedMotion ? <span>Still poses · tap to greet</span> : mode === 'follow' ? (
             <>
               <span className="buddy-pointer-hint">Move your cursor · click to greet</span>
               <span className="buddy-touch-hint">Tap Buddy to greet</span>
@@ -220,6 +242,7 @@ export default function BuddyAvatar() {
           <span>Animation</span>
           <select value={mode} onChange={(event) => selectMode(event.target.value as BuddyMode)}>
             <option value="follow">Follow cursor</option>
+            <option value="still">Pause / still</option>
             {Object.entries(BUDDY_ANIMATIONS).map(([value, animation]) => (
               <option value={value} key={value}>{animation.label}</option>
             ))}

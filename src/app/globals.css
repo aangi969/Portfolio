@@ -596,6 +596,11 @@ section {
   will-change: transform;
 }
 
+.buddy-sprite:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
 .buddy-sprite:focus-visible {
   outline-offset: 2px;
 }
