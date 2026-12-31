@@ -14,7 +14,7 @@ export default function ContactPage() {
       <div className="container">
         <div className="contact-magazine-layout reveal">
           <span className="section-label">04 / Contact</span>
-          <h1>Let&apos;s build something <em>good.</em></h1>
+          <h1>Start a conversation</h1>
 
           <div className="contact-magazine-meta">
             <div className="contact-meta-desc">

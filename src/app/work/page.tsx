@@ -13,7 +13,7 @@ export default function WorkPage() {
       <div className="container">
         <div className="page-header reveal" style={{ marginBottom: 'var(--space-8)' }}>
           <span className="section-label">01 / Selected work</span>
-          <h1 className="page-title">Work with purpose.</h1>
+          <h1 className="page-title">Selected work</h1>
           <p className="page-intro">
             Product interfaces, mobile journeys and identity systems. Explore the case studies, filter by discipline, or view the portfolio structure.
           </p>

@@ -12,7 +12,7 @@ export default function VisualDesignPage() {
       <div className="container">
         <div className="page-header reveal" style={{ marginBottom: 'var(--space-10)' }}>
           <span className="section-label">03 / Creative archive</span>
-          <h1 className="page-title">Beyond the interface.</h1>
+          <h1 className="page-title">Visual design archive</h1>
           <p className="page-intro">
             A visual archive of brand identities, typographic explorations, graphic design and interface studies. Open a piece to inspect it.
           </p>
