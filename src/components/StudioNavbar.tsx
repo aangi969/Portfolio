@@ -9,7 +9,7 @@ const NAV_ITEMS = [
   { href: '/work', label: 'Work', shortcut: 'W' },
   { href: '/about', label: 'About', shortcut: 'A' },
   { href: '/experience', label: 'Experience', shortcut: 'E' },
-  { href: '/visual-design', label: 'Visual Design', shortcut: 'V' },
+  { href: '/visual-design', label: 'Visual design', shortcut: 'V' },
 ];
 
 export default function StudioNavbar() {
@@ -49,7 +49,7 @@ export default function StudioNavbar() {
                 title={`${item.label} (Press ${item.shortcut})`}
               >
                 {item.label}
-
+                <span className="nav-keycap" aria-hidden="true">{item.shortcut}</span>
               </Link>
             </li>
           ))}
@@ -57,10 +57,15 @@ export default function StudioNavbar() {
 
         <div className="nav-right-container">
           <span className="nav-status-text">
-            <span className="nav-status-dot" />
+            <span className="nav-status-dot" aria-hidden="true" />
             Available for work
           </span>
-          <Link href="/contact" className="nav-right-cta" aria-current={pathname === '/contact' ? 'page' : undefined} title="Contact (Press C)">
+          <Link
+            href="/contact"
+            className="nav-right-cta"
+            aria-current={pathname === '/contact' ? 'page' : undefined}
+            title="Contact (Press C)"
+          >
             Let&apos;s talk
             <ArrowUpRight size={16} strokeWidth={1.5} />
           </Link>
