@@ -546,7 +546,7 @@ section {
   gap: var(--space-3);
 }
 
-/* Buddy: transparent avatar, bounded cursor following, and animation controls. */
+/* Buddy: stationary high-resolution avatar, nearby gaze and gesture controls. */
 .buddy-avatar {
   width: min(100%, 640px);
   margin: 0 auto;
@@ -584,24 +584,32 @@ section {
   max-width: 100%;
   flex-shrink: 0;
   aspect-ratio: 192 / 208;
+  background-color: transparent;
+  background-image: url('/avatar/buddy-sprites-hd.webp');
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+/* The transparent cell is wider than the actual character. Only the
+   illustrated area is interactive, with a generous touch target. */
+.buddy-hit-target {
+  position: absolute;
+  inset: 4% 22% 3%;
   padding: 0;
   border: 0;
-  appearance: none;
   border-radius: var(--radius-card);
-  background-color: transparent;
-  background-image: url('/avatar/buddy-sprites.webp');
-  background-repeat: no-repeat;
+  background: transparent;
+  appearance: none;
   cursor: pointer;
+  pointer-events: auto;
   touch-action: manipulation;
-  will-change: transform;
 }
 
-.buddy-sprite:disabled {
+.buddy-hit-target:disabled {
   cursor: default;
-  opacity: 1;
 }
 
-.buddy-sprite:focus-visible {
+.buddy-hit-target:focus-visible {
   outline-offset: 2px;
 }
 
@@ -652,13 +660,6 @@ section {
   color: var(--text-primary);
   font: inherit;
   cursor: pointer;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .buddy-sprite {
-    will-change: auto;
-    transform: none !important;
-  }
 }
 
 /* Interactive Introduction Story Tabs */
