@@ -1,6 +1,6 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
-import AvatarVideoScrubber from '@/components/AvatarVideoScrubber';
+import BuddyAvatar from '@/components/BuddyAvatar';
 import CopyEmailButton from '@/components/CopyEmailButton';
 import InteractiveIntroTabs from '@/components/InteractiveIntroTabs';
 import PromptLab from '@/components/PromptLab';
@@ -9,7 +9,7 @@ import SelectedWorkList from '@/components/SelectedWorkList';
 export default function HomePage() {
   return (
     <>
-      {/* FULL-BLEED DIRECT HERO WITH CURSOR-TRACKING 360° VIDEO AVATAR */}
+      {/* HERO WITH INTERACTIVE BUDDY AVATAR */}
       <section className="hero-section">
         <div className="container hero-centered-layout">
           <span className="hero-meta-line reveal">
@@ -20,9 +20,9 @@ export default function HomePage() {
             Product interfaces, design systems, and brand identities built with IT clarity
           </h1>
 
-          {/* Avatar video rendered directly on the hero canvas without a card box */}
+          {/* Sprite-based animated avatar rendered directly in the hero */}
           <div className="reveal delay-1" style={{ width: '100%' }}>
-            <AvatarVideoScrubber />
+            <BuddyAvatar />
           </div>
 
           <p className="hero-sub-text reveal delay-1">

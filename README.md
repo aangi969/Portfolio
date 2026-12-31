@@ -4,7 +4,7 @@ Personal portfolio website for **Aangi Shah** (Product Designer, Anand, Gujarat)
 
 ## Overview
 
-- **Hero & 360° Avatar Scrubber:** Cursor-tracking video scrubber (`AvatarVideoScrubber`) sampling frames from dual rotation videos (`public/avatar/character-turn.mp4` and `public/avatar/character-turn-2.mp4`).
+- **Hero & Buddy Avatar:** Custom 2D sprite-based designer mascot (`BuddyAvatar`) with a 16-direction gaze, smooth bounded cursor following, and all nine selectable animation states (including laptop work). Click or tap the character to wave; choose other poses from the Animation menu. Reduced-motion preferences display still poses.
 - **Selected Work & Case Studies:** Project index and dedicated case studies for *Scholarflex*, *VezGo app*, *Product system*, *VezGo Admin*, *Exotic website*, *ExoStock redesign*, *Branding*, and *Arunika Studio*.
 - **Interactive Modules:** Intro tabs (`InteractiveIntroTabs`), AI prompt input component lab (`PromptLab`), visual design archive (`VisualArchiveGrid`), interactive contact composer (`ContactComposer`), and keyboard navigation (`KeyboardNav`).
 
@@ -33,7 +33,7 @@ Personal portfolio website for **Aangi Shah** (Product Designer, Anand, Gujarat)
 
 ```text
 ├── public/
-│   └── avatar/              # 360° character turn videos
+│   └── avatar/              # Buddy sprite sheet and legacy avatar videos
 ├── src/
 │   ├── app/                 # App Router pages, layout, and global styles
 │   ├── components/          # UI, navigation, interactive, and visual components
@@ -58,6 +58,9 @@ npm run build
 
 # Start the production server
 npm start
+
+# Test Buddy’s sprite mappings
+npm run test:buddy
 
 # Run ESLint
 npm run lint

@@ -488,7 +488,7 @@ section {
 }
 
 /* ==========================================================================
-   HERO WITH CENTERED 3D MODEL
+   HERO WITH INTERACTIVE AVATAR
    ========================================================================== */
 .hero-section {
   --hero-top: #DADCDF;
@@ -546,10 +546,9 @@ section {
   gap: var(--space-3);
 }
 
-/* Direct-in-Hero Video Avatar (Zero Box, Edge-Feathered into Hero Backdrop) */
-.avatar-hero-direct {
-  width: 100%;
-  max-width: 520px;
+/* Buddy: transparent avatar, bounded cursor following, and animation controls. */
+.buddy-avatar {
+  width: min(100%, 640px);
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -557,58 +556,104 @@ section {
   gap: var(--space-2);
 }
 
-.avatar-direct-stage {
+.buddy-stage {
   position: relative;
+  isolation: isolate;
   width: 100%;
-  height: 480px;
-  -webkit-mask-image:
-    linear-gradient(90deg, transparent 0%, #000000 16%, #000000 84%, transparent 100%),
-    linear-gradient(180deg, transparent 0%, #000000 6%, #000000 92%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(90deg, transparent 0%, #000000 16%, #000000 84%, transparent 100%),
-    linear-gradient(180deg, transparent 0%, #000000 6%, #000000 92%, transparent 100%);
-  mask-composite: intersect;
+  height: clamp(290px, 34vw, 374px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
 }
 
-.avatar-video-canvas {
-  width: 100%;
-  height: 100%;
+.buddy-stage::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 8% 10% 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255, 255, 255, 0.55), rgba(170, 171, 196, 0.13) 44%, transparent 72%);
+  pointer-events: none;
+}
+
+.buddy-sprite {
+  position: relative;
   display: block;
-  cursor: grab;
+  height: min(100%, 368px);
+  width: auto;
+  max-width: 100%;
+  flex-shrink: 0;
+  aspect-ratio: 192 / 208;
+  padding: 0;
+  border: 0;
+  appearance: none;
+  border-radius: var(--radius-card);
+  background-color: transparent;
+  background-image: url('/avatar/buddy-sprites.webp');
+  background-repeat: no-repeat;
+  cursor: pointer;
+  touch-action: manipulation;
+  will-change: transform;
 }
 
-.avatar-video-canvas:active {
-  cursor: grabbing;
+.buddy-sprite:focus-visible {
+  outline-offset: 2px;
 }
 
-.avatar-direct-caption {
-  display: inline-flex;
+.buddy-control-bar {
+  max-width: 100%;
+  display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   gap: var(--space-3);
 }
 
-.avatar-angle-tag {
-  font-family: var(--font-mono), monospace;
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 500;
-  color: var(--text-primary);
-  background-color: rgba(255, 255, 255, 0.72);
-  border: 1px solid var(--border-hairline);
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-sm);
-}
-
-.avatar-quiet-caption {
+.buddy-avatar-caption {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
+  color: var(--text-secondary);
   font-family: var(--font-mono), monospace;
   font-size: 12px;
-  line-height: 16px;
+  line-height: 1.4;
+}
+
+.buddy-touch-hint {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .buddy-pointer-hint { display: none; }
+  .buddy-touch-hint { display: inline; }
+}
+
+.buddy-mode-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   color: var(--text-secondary);
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+}
+
+.buddy-mode-label select {
+  max-width: 100%;
+  min-height: 36px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  padding: 6px 10px;
+  background-color: rgba(255, 255, 255, 0.8);
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buddy-sprite {
+    will-change: auto;
+    transform: none !important;
+  }
 }
 
 /* Interactive Introduction Story Tabs */
@@ -2175,8 +2220,8 @@ section {
     padding-bottom: var(--space-12);
   }
 
-  .avatar-direct-stage {
-    height: 360px;
+  .buddy-stage {
+    height: clamp(238px, 80vw, 300px);
   }
 
   .intro-tab-row {
