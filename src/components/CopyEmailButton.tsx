@@ -19,7 +19,7 @@ export default function CopyEmailButton({ email = 'aangishah969@gmail.com' }: { 
   return (
     <button type="button" className="copy-email-btn" onClick={handleCopy}>
       <span>{email}</span>
-      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: 'var(--accent)' }}>
+      <span className="copy-email-status">
         {copied ? (
           <>
             <Check size={16} strokeWidth={1.5} />

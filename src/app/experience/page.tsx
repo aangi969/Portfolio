@@ -9,16 +9,34 @@ export const metadata: Metadata = {
 export default function ExperiencePage() {
   return (
     <section className="page-section-top">
-      <div className="container">
-        <div className="page-header reveal" style={{ marginBottom: 'var(--space-10)' }}>
+      <div className="container experience-split-grid">
+        <div className="experience-aside">
           <span className="section-label">02 / Background</span>
-          <h1 className="page-title">The path to design.</h1>
+          <h1 className="page-title">Experience &amp; education</h1>
           <p className="page-intro">
-            Experience, education and technical programs that shape my approach. Open each milestone to see the details.
+            Internships, university study, and technical programs that shape how I design and ship software. Open any
+            milestone to see details.
           </p>
+
+          <dl className="hero-spec-list" style={{ marginTop: 'var(--space-8)' }}>
+            <div>
+              <dt>Latest role</dt>
+              <dd>UI/UX Intern · Tech Elecon</dd>
+            </div>
+            <div>
+              <dt>Degree</dt>
+              <dd>B.Tech IT · MBIT-CVM</dd>
+            </div>
+            <div>
+              <dt>Timeline</dt>
+              <dd className="tabular">2023—2026</dd>
+            </div>
+          </dl>
         </div>
 
-        <ExperienceTimeline />
+        <div>
+          <ExperienceTimeline />
+        </div>
       </div>
     </section>
   );

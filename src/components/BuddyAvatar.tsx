@@ -1,6 +1,6 @@
 'use client';
 
-import { MousePointer2, Sparkles } from 'lucide-react';
+import { MousePointer2, Pause, Play } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import {
   animationDuration,
@@ -213,7 +213,13 @@ export default function BuddyAvatar() {
       </div>
       <div className="buddy-control-bar">
         <div className="buddy-avatar-caption">
-          {mode === 'auto' ? <MousePointer2 size={15} aria-hidden="true" /> : <Sparkles size={15} aria-hidden="true" />}
+          {mode === 'still' ? (
+            <Pause size={16} strokeWidth={1.5} aria-hidden="true" />
+          ) : mode === 'auto' ? (
+            <MousePointer2 size={16} strokeWidth={1.5} aria-hidden="true" />
+          ) : (
+            <Play size={16} strokeWidth={1.5} aria-hidden="true" />
+          )}
           {mode === 'still' ? <span>Animation paused</span> : reducedMotion ? <span>Still poses · tap to jump</span> : mode === 'auto' ? (
             <>
               <span className="buddy-pointer-hint">Move nearby · hover to wave · click to jump</span>
@@ -222,7 +228,7 @@ export default function BuddyAvatar() {
           ) : <span>{currentLabel}</span>}
         </div>
         <label className="buddy-mode-label">
-          <span>Animation</span>
+          <span>Pose</span>
           <select value={mode} onChange={(event) => selectMode(event.target.value as BuddyMode)}>
             <option value="auto">Idle · interactive</option>
             <option value="still">Pause / still</option>

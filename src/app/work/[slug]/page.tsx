@@ -144,7 +144,7 @@ export default async function ProjectCaseStudyPage({
               {nextProject.name} — {nextProject.note}
             </h3>
           </div>
-          <ArrowUpRight size={20} strokeWidth={1.5} color="var(--pantone-aqua-splash)" />
+          <ArrowUpRight size={16} strokeWidth={1.5} color="var(--pantone-aqua-splash)" />
         </Link>
       </section>
     </>

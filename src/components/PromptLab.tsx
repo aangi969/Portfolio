@@ -99,12 +99,8 @@ export default function PromptLab() {
   return (
     <div className="playground-ui-card">
       <div className="playground-card-topbar">
-        <div className="window-dots">
-          <span />
-          <span />
-          <span />
-        </div>
-        <span className="playground-card-title">prompt-kit.tsx</span>
+        <span className="playground-card-title">Prompt input</span>
+        <span className="keycap">Interactive</span>
       </div>
 
       <div className="prompt-suggestion-row">
@@ -135,18 +131,7 @@ export default function PromptLab() {
         {messages.map((m) => (
           <div key={m.id} className={`chat-msg ${m.role}`}>
             {m.attachment && (
-              <span
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  fontSize: '12px',
-                  opacity: 0.85,
-                  marginBottom: '4px',
-                  borderBottom: '1px solid rgba(255,255,255,0.2)',
-                  paddingBottom: '4px',
-                }}
-              >
+              <span className="chat-attachment-note">
                 <Paperclip size={16} strokeWidth={1.5} />
                 {m.attachment}
               </span>
