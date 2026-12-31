@@ -65,3 +65,7 @@ npm run test:buddy
 # Run ESLint
 npm run lint
 ```
+
+### Editorial portfolio design
+
+The shared editorial theme in `src/app/portfolio-redesign.css` uses warm ivory, Galaxy Blue, and aqua, with responsive project cards, accessible filters and navigation, and labeled SVG project illustrations. The existing Buddy sprite and interaction logic are preserved. Run `npm run test:buddy`, `npx tsc --noEmit`, and `npm run build` to verify changes.

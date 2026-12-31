@@ -35,7 +35,7 @@ export default function StudioNavbar() {
     <header className="studio-header">
       <div className="nav-container">
         <Link href="/" className="logo" title="Home (Press H)">
-          <span className="logo-mark" />
+          <span className="logo-mark" aria-hidden="true">AS</span>
           Aangi Shah
         </Link>
 
@@ -45,10 +45,11 @@ export default function StudioNavbar() {
               <Link
                 href={item.href}
                 className={isActive(item.href) ? 'active' : ''}
+                aria-current={isActive(item.href) ? 'page' : undefined}
                 title={`${item.label} (Press ${item.shortcut})`}
               >
                 {item.label}
-                <span className="nav-keycap">{item.shortcut}</span>
+
               </Link>
             </li>
           ))}
@@ -59,7 +60,7 @@ export default function StudioNavbar() {
             <span className="nav-status-dot" />
             Available for work
           </span>
-          <Link href="/contact" className="nav-right-cta" title="Contact (Press C)">
+          <Link href="/contact" className="nav-right-cta" aria-current={pathname === '/contact' ? 'page' : undefined} title="Contact (Press C)">
             Let&apos;s talk
             <ArrowUpRight size={16} strokeWidth={1.5} />
           </Link>
@@ -68,15 +69,16 @@ export default function StudioNavbar() {
         <button
           type="button"
           className="mobile-menu-toggle"
-          aria-label="Toggle Menu"
+          aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
           aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
           onClick={() => setMenuOpen((prev) => !prev)}
         >
           {menuOpen ? <X size={16} strokeWidth={1.5} /> : <Menu size={16} strokeWidth={1.5} />}
         </button>
       </div>
 
-      <div className={`mobile-overlay ${menuOpen ? 'open' : ''}`}>
+      <div id="mobile-navigation" className={`mobile-overlay ${menuOpen ? 'open' : ''}`} inert={!menuOpen}>
         <ul className="mobile-overlay-links">
           {NAV_ITEMS.map((item) => (
             <li key={item.href}>

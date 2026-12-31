@@ -17,7 +17,7 @@ const STORY_TABS: StoryTab[] = [
     index: '01',
     label: 'Background',
     title: 'IT engineering meets product craft',
-    body: 'Studying B.Tech in Information Technology at MBIT-CVM University while interning as a UI/UX Designer at Tech Elecon Pvt. Ltd. in Anand.',
+    body: 'I graduated with a B.Tech in Information Technology from MBIT-CVM University and completed my UI/UX design internship at Tech Elecon Pvt. Ltd. in Anand.',
     meta: 'Anand, Gujarat · 2023—2026',
   },
   {
@@ -44,13 +44,22 @@ export default function InteractiveIntroTabs() {
 
   return (
     <div className="intro-story-module">
-      <div className="intro-tab-row" role="tablist" aria-label="Introduction notes">
+      <div className="intro-tab-row" role="tablist" aria-label="Introduction notes"
+        onKeyDown={(event) => {
+          const index = STORY_TABS.findIndex(tab => tab.id === activeId);
+          const next = event.key === 'ArrowRight' ? (index + 1) % STORY_TABS.length : event.key === 'ArrowLeft' ? (index + STORY_TABS.length - 1) % STORY_TABS.length : event.key === 'Home' ? 0 : event.key === 'End' ? STORY_TABS.length - 1 : -1;
+          if(next < 0) return; event.preventDefault(); setActiveId(STORY_TABS[next].id);
+          (event.currentTarget.querySelectorAll("button")[next] as HTMLButtonElement)?.focus();
+        }}>
         {STORY_TABS.map((tab) => (
           <button
             key={tab.id}
             type="button"
             role="tab"
             aria-selected={tab.id === activeId}
+            id={`intro-tab-${tab.id}`}
+            aria-controls="intro-story-panel"
+            tabIndex={tab.id === activeId ? 0 : -1}
             className={`intro-tab-btn ${tab.id === activeId ? 'active' : ''}`}
             onClick={() => setActiveId(tab.id)}
           >
@@ -60,7 +69,7 @@ export default function InteractiveIntroTabs() {
         ))}
       </div>
 
-      <div className="intro-story-card" role="tabpanel">
+      <div className="intro-story-card" role="tabpanel" id="intro-story-panel" aria-labelledby={`intro-tab-${activeTab.id}`}>
         <div className="intro-story-header">
           <h3>{activeTab.title}</h3>
           <span className="intro-story-meta">{activeTab.meta}</span>

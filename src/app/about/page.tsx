@@ -9,15 +9,17 @@ export default function AboutPage() {
   return (
     <section className="page-section-top">
       <div className="container">
-        <div className="reveal" style={{ maxWidth: '780px' }}>
-          <span className="section-label">01 / About</span>
-          <h1 className="page-title" style={{ marginBottom: '20px' }}>
-            Designer with a technology mindset
-          </h1>
-          <p style={{ fontSize: '1.125rem', lineHeight: 1.65 }}>
-            I&apos;m Aangi Shah, a Product Designer with a background in Information Technology. I turn complex ideas
-            into clear digital experiences, combining structured engineering thinking with visual design.
-          </p>
+        <div className="about-lead-grid">
+          <div>
+            <span className="section-label">About / Aangi Shah</span>
+            <h1 className="page-title">Design with empathy.<br />Build with clarity.</h1>
+            <p className="page-intro">I&apos;m a UI/UX designer and B.Tech Information Technology graduate based in Anand, Gujarat. My technical background shapes the way I approach digital products: understanding the problem, simplifying workflows and creating consistent experiences that can be built.</p>
+          </div>
+          <aside className="about-lead-panel">
+            <span className="section-label">MY APPROACH</span>
+            <blockquote className="about-quote">Good design is the bridge between <em>what people need</em> and what technology can deliver.</blockquote>
+            <p>Product design · Design systems · Visual communication · Design-to-code</p>
+          </aside>
         </div>
 
         <div className="border-line" style={{ margin: 'var(--space-12) 0' }} />

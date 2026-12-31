@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
@@ -12,6 +12,7 @@ export default function ArunikaPage() {
     <>
       <section className="case-hero">
         <div className="container">
+          <Link href="/work" className="btn-text-link"><ArrowLeft size={16} /> All work</Link>
           <span className="section-label reveal">02 / Brand identity</span>
           <h1 className="page-title reveal">Arunika Studio</h1>
           <p className="page-intro reveal">

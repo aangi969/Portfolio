@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Instrument_Serif, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
+import './portfolio-redesign.css';
 import KeyboardNav from '@/components/KeyboardNav';
 import RevealManager from '@/components/RevealManager';
 import StudioFooter from '@/components/StudioFooter';

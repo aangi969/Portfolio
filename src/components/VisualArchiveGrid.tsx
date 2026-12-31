@@ -1,7 +1,7 @@
 'use client';
 
 import { ArrowUpRight, X } from 'lucide-react';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 interface ArchivePiece {
   id: string;
@@ -217,13 +217,22 @@ export default function VisualArchiveGrid() {
   const [activeFilter, setActiveFilter] = useState<string>('all');
   const [selectedPiece, setSelectedPiece] = useState<ArchivePiece | null>(null);
 
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  function closeModal() {
+    setSelectedPiece(null);
+    triggerRef.current?.focus();
+  }
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelectedPiece(null);
+      if (e.key === 'Escape' && selectedPiece) closeModal();
+      if (e.key === 'Tab' && selectedPiece) {
+        e.preventDefault();
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  }, [selectedPiece]);
 
   const visiblePieces =
     activeFilter === 'all' ? PIECES : PIECES.filter((p) => p.category === activeFilter);
@@ -235,6 +244,7 @@ export default function VisualArchiveGrid() {
           <button
             key={f.key}
             type="button"
+            aria-pressed={activeFilter === f.key}
             className={`filter-btn ${activeFilter === f.key ? 'active' : ''}`}
             onClick={() => setActiveFilter(f.key)}
           >
@@ -245,20 +255,21 @@ export default function VisualArchiveGrid() {
 
       <div className="archive-grid-irregular reveal delay-2">
         {visiblePieces.map((piece) => (
-          <div
+          <button type="button"
+            aria-label={`Inspect ${piece.title}`}
             key={piece.id}
             className={`archive-grid-item ${piece.spanClass}`}
-            onClick={() => setSelectedPiece(piece)}
+            onClick={(event) => { triggerRef.current = event.currentTarget; setSelectedPiece(piece); }}
           >
             {piece.svg}
-            <div className="archive-grid-overlay">
-              <h4 className="archive-overlay-title">{piece.title}</h4>
+            <span className="archive-grid-overlay">
+              <span className="archive-overlay-title">{piece.title}</span>
               <span className="archive-overlay-category">
                 {piece.categoryLabel}
                 <ArrowUpRight size={16} strokeWidth={1.5} />
               </span>
-            </div>
-          </div>
+            </span>
+          </button>
         ))}
       </div>
 
@@ -266,8 +277,10 @@ export default function VisualArchiveGrid() {
         className={`archive-lightbox ${selectedPiece ? 'open' : ''}`}
         role="dialog"
         aria-modal="true"
+        aria-hidden={!selectedPiece}
+        aria-label={selectedPiece?.title ?? 'Visual design detail'}
         onClick={(e) => {
-          if (e.target === e.currentTarget) setSelectedPiece(null);
+          if (e.target === e.currentTarget) closeModal();
         }}
       >
         {selectedPiece && (
@@ -285,7 +298,8 @@ export default function VisualArchiveGrid() {
                 type="button"
                 className="lightbox-close"
                 aria-label="Close inspection modal"
-                onClick={() => setSelectedPiece(null)}
+                autoFocus
+                onClick={closeModal}
               >
                 <X size={16} strokeWidth={1.5} />
               </button>
